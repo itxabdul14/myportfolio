@@ -1,0 +1,1307 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABDUL AHAD — Neural Motion | Creative Portfolio</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@600;700;800&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              bg: '#070A12',
+              surface: '#0E1422',
+              surfaceLight: '#142036',
+              deepBlue: '#142D4E',
+              electric: '#287BFF',
+              cyan: '#00F5D4',
+              violet: '#9067FF',
+              softWhite: '#F5F7FF',
+              muted: '#929BB0',
+              border: 'rgba(40, 123, 255, 0.16)'
+            }
+          },
+          fontFamily: {
+            sora: ['Sora', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            space: ['Space Grotesk', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070A12;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #142D4E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #287BFF;
+    }
+
+    /* Glows and utilities */
+    .glow-cyan {
+      box-shadow: 0 0 35px -5px rgba(0, 245, 212, 0.35);
+    }
+    .glow-electric {
+      box-shadow: 0 0 40px -5px rgba(40, 123, 255, 0.45);
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #F5F7FF 0%, #00F5D4 50%, #287BFF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gradient-violet {
+      background: linear-gradient(135deg, #9067FF 0%, #287BFF 50%, #00F5D4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-panel {
+      background: rgba(14, 20, 34, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(40, 123, 255, 0.18);
+    }
+    .glass-panel:hover {
+      border-color: rgba(0, 245, 212, 0.38);
+    }
+    
+    /* Interactive cursor light */
+    #cursor-light {
+      pointer-events: none;
+      position: fixed;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(40, 123, 255, 0.14) 0%, rgba(0, 245, 212, 0.06) 40%, transparent 70%);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      transition: opacity 0.4s ease;
+      will-change: transform;
+    }
+
+    /* Subtle Animated Fluid Waves (Layer 2) */
+    .fluid-waves {
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(144, 103, 255, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 80% 70%, rgba(0, 245, 212, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(40, 123, 255, 0.1) 0%, transparent 60%);
+      filter: blur(60px);
+      animation: pulseWave 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseWave {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.08) translate(2%, -3%); }
+      100% { transform: scale(0.96) translate(-2%, 2%); }
+    }
+
+    /* Perspective 3D Tilt Card */
+    .tilt-card {
+      transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+    }
+
+    /* Word Tilt in Hero */
+    .hero-word {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.3s ease;
+      cursor: default;
+    }
+    .hero-word:hover {
+      transform: translateY(-8px) scale(1.03) rotate(-1.5deg);
+      text-shadow: 0 0 24px rgba(0, 245, 212, 0.6);
+    }
+
+    /* Magnetic CTA glow */
+    .magnetic-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .magnetic-btn::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(0, 245, 212, 0.2), transparent);
+      transform: rotate(45deg) translateX(-100%);
+      transition: transform 0.6s ease;
+    }
+    .magnetic-btn:hover::before {
+      transform: rotate(45deg) translateX(100%);
+    }
+
+    /* Preloader Animation */
+    #preloader {
+      transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+    }
+    #preloader.loaded {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-softWhite font-inter relative selection:bg-brand-cyan selection:text-brand-bg overflow-x-hidden">
+
+  <!-- CINEMATIC PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-50 bg-[#070A12] flex flex-col items-center justify-center loaded">
+    <div class="relative flex flex-col items-center">
+      <div id="preloader-mark" class="text-6xl md:text-8xl font-sora font-extrabold tracking-tighter text-brand-cyan transform transition-all duration-700">
+        AA
+      </div>
+      <div id="preloader-name" class="mt-4 font-space text-sm tracking-[0.35em] text-brand-muted uppercase transform transition-all duration-700 delay-300">
+        ABDUL AHAD — NEURAL MOTION
+      </div>
+      <!-- Progress Bar -->
+      <div class="w-64 h-[2px] bg-brand-surfaceLight mt-8 rounded-full overflow-hidden relative">
+        <div id="preloader-bar" class="absolute left-0 top-0 h-full w-0 bg-gradient-to-r from-brand-electric via-brand-cyan to-brand-violet transition-all duration-1000 ease-out shadow-[0_0_12px_#00F5D4]" style="width: 100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE LIGHT FIELD (Layer 3) -->
+  <div id="cursor-light" style="transform: translate(373.828px, 5153.16px) translate(-50%, -50%);"></div>
+
+  <!-- GENERATIVE BACKGROUND ENGINE (Layer 1: Particle Network + Layer 2: Fluid Waves) -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <!-- Layer 2: Fluid Liquid Waves -->
+    <div class="absolute inset-0 fluid-waves opacity-80"></div>
+    <!-- Layer 1: Generative Canvas Particles & Connected Constellations -->
+    <canvas id="neural-canvas" class="absolute inset-0 w-full h-full block" width="1280" height="7027"></canvas>
+    <!-- Layer 4: Floating Abstract Geometric Elements -->
+    <div class="absolute top-[18%] left-[8%] w-44 h-44 rounded-full border border-brand-cyan/15 bg-brand-electric/5 backdrop-blur-[6px] animate-[pulseWave_24s_ease-in-out_infinite] pointer-events-none hidden lg:block"></div>
+    <div class="absolute top-[65%] right-[6%] w-72 h-72 rounded-full border border-brand-violet/20 bg-brand-violet/5 backdrop-blur-[8px] animate-[pulseWave_20s_ease-in-out_infinite_reverse] pointer-events-none hidden lg:block"></div>
+  </div>
+
+  <!-- MAIN WRAPPER (Z-10 so content is accessible above background) -->
+  <div class="relative z-10 flex flex-col min-h-screen">
+
+    <!-- FLOATING INTERACTIVE NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 md:px-10 py-5 transition-all duration-300" id="main-nav">
+      <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3.5 rounded-2xl glass-panel shadow-2xl transition-all duration-300 border border-brand-border">
+        
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center space-x-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-electric/30 to-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center font-sora font-extrabold text-brand-cyan tracking-wider text-base group-hover:scale-105 group-hover:border-brand-cyan transition-all duration-300 shadow-[0_0_15px_rgba(0,245,212,0.2)]">
+            AA
+          </div>
+          <div class="flex flex-col">
+            <span class="font-sora font-bold text-sm tracking-wide text-brand-softWhite group-hover:text-brand-cyan transition-colors">ABDUL AHAD</span>
+            <span class="font-space text-[10px] tracking-widest text-brand-muted uppercase">Neural Motion</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Items -->
+        <nav class="hidden lg:flex items-center space-x-1 font-space text-xs tracking-wider uppercase">
+          <a href="#hero" class="nav-link px-3.5 py-2 text-brand-softWhite hover:text-brand-cyan transition-colors relative group">
+            <span>HOME</span>
+            <span class="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-brand-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          </a>
+          <a href="#about" class="nav-link px-3.5 py-2 text-brand-muted hover:text-brand-cyan transition-colors relative group">
+            <span>ABOUT</span>
+            <span class="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-brand-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          </a>
+          <a href="#services" class="nav-link px-3.5 py-2 text-brand-muted hover:text-brand-cyan transition-colors relative group">
+            <span>SERVICES</span>
+            <span class="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-brand-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          </a>
+          <a href="#skills" class="nav-link px-3.5 py-2 text-brand-muted hover:text-brand-cyan transition-colors relative group">
+            <span>SKILLS</span>
+            <span class="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-brand-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          </a>
+          <a href="#experience" class="nav-link px-3.5 py-2 text-brand-muted hover:text-brand-cyan transition-colors relative group">
+            <span>EXPERIENCE</span>
+            <span class="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-brand-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          </a>
+          <a href="#projects" class="nav-link px-3.5 py-2 text-brand-muted hover:text-brand-cyan transition-colors relative group">
+            <span>PROJECTS</span>
+            <span class="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-brand-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          </a>
+          <a href="#contact" class="nav-link px-3.5 py-2 text-brand-muted hover:text-brand-cyan transition-colors relative group">
+            <span>CONTACT</span>
+            <span class="absolute bottom-1 left-3.5 right-3.5 h-[2px] bg-brand-cyan scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          </a>
+        </nav>
+
+        <!-- Right CTA & Status -->
+        <div class="flex items-center space-x-4">
+          <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-full bg-brand-surface border border-brand-border text-[11px] font-space text-brand-muted">
+            <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse shadow-[0_0_8px_#00F5D4]"></span>
+            <span>AVAILABLE FOR WORK</span>
+          </div>
+
+          <a href="#contact" class="magnetic-btn px-5 py-2.5 rounded-xl font-space text-xs font-semibold tracking-wider text-brand-bg bg-gradient-to-r from-brand-cyan to-brand-electric hover:shadow-[0_0_20px_rgba(0,245,212,0.4)] transition-all duration-300">
+            LET'S TALK
+          </a>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" class="lg:hidden text-brand-softWhite p-2 rounded-lg hover:bg-brand-surfaceLight transition-colors" aria-label="Toggle navigation">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu w-5 h-5"><path d="M4 12h16"></path><path d="M4 18h16"></path><path d="M4 6h16"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile dropdown -->
+      <div id="mobile-nav" class="lg:hidden hidden mt-3 max-w-7xl mx-auto glass-panel rounded-2xl p-6 border border-brand-border flex flex-col space-y-4 font-space text-sm">
+        <a href="#hero" class="mobile-link text-brand-softWhite hover:text-brand-cyan">HOME</a>
+        <a href="#about" class="mobile-link text-brand-muted hover:text-brand-cyan">ABOUT</a>
+        <a href="#services" class="mobile-link text-brand-muted hover:text-brand-cyan">SERVICES</a>
+        <a href="#skills" class="mobile-link text-brand-muted hover:text-brand-cyan">SKILLS</a>
+        <a href="#experience" class="mobile-link text-brand-muted hover:text-brand-cyan">EXPERIENCE</a>
+        <a href="#projects" class="mobile-link text-brand-muted hover:text-brand-cyan">PROJECTS</a>
+        <a href="#contact" class="mobile-link text-brand-muted hover:text-brand-cyan">CONTACT</a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HERO SECTION — A LIVING DIGITAL CANVAS -->
+    <section id="hero" class="relative min-h-screen pt-32 pb-20 px-6 md:px-12 flex items-center justify-center">
+      <div class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        
+        <!-- Left Hero Content -->
+        <div class="lg:col-span-7 flex flex-col items-start space-y-6">
+          
+          <!-- Badge -->
+          <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full glass-panel border border-brand-cyan/30 text-xs font-space tracking-widest text-brand-cyan uppercase glow-cyan">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-ping"></span>
+            <span>INDEPENDENT CREATIVE DESIGNER &amp; WEB DEVELOPER</span>
+          </div>
+
+          <!-- Main Interactive Headline -->
+          <h1 class="font-sora font-extrabold text-5xl sm:text-6xl md:text-7xl xl:text-8xl tracking-tight leading-[1.05] text-brand-softWhite">
+            <span class="hero-word text-gradient">IDEAS</span>
+            <span class="hero-word">INTO</span><br>
+            <span class="hero-word text-gradient-violet">EXPERIENCES.</span>
+          </h1>
+
+          <!-- Statement & Bio -->
+          <p class="font-inter text-base md:text-lg text-brand-muted max-w-xl leading-relaxed">
+            I'm <strong class="text-brand-softWhite font-semibold">Abdul Ahad</strong>, a freelance graphic designer with 3 years of Etsy design experience, passionate about creative visuals, digital branding, and modern responsive web development.
+          </p>
+
+          <!-- Interactive Quote pill -->
+          <div class="px-4 py-2.5 rounded-xl bg-brand-surface/70 border-l-2 border-brand-cyan text-xs font-space tracking-wider text-brand-softWhite/90 flex items-center space-x-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-4 h-4 text-brand-cyan shrink-0"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+            <span>“CREATIVITY IN MOTION. IDEAS WITHOUT LIMITS.”</span>
+          </div>
+
+          <!-- CTA Buttons -->
+          <div class="pt-4 flex flex-wrap items-center gap-4">
+            <a href="#projects" class="magnetic-btn px-8 py-4 rounded-xl font-space text-sm font-bold tracking-wider text-brand-bg bg-brand-cyan hover:bg-brand-softWhite hover:shadow-[0_0_30px_rgba(0,245,212,0.6)] flex items-center space-x-3 transition-all duration-300">
+              <span>EXPLORE MY WORK</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-4 h-4"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </a>
+
+            <a href="#contact" class="px-8 py-4 rounded-xl font-space text-sm font-semibold tracking-wider text-brand-softWhite glass-panel hover:border-brand-electric hover:bg-brand-surfaceLight flex items-center space-x-2 transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" class="lucide lucide-send w-4 h-4 text-brand-electric"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+              <span>LET'S CONNECT</span>
+            </a>
+          </div>
+
+          <!-- Micro Stats -->
+          <div class="pt-6 grid grid-cols-3 gap-6 border-t border-brand-border/60 w-full max-w-lg">
+            <div>
+              <div class="font-sora font-extrabold text-2xl md:text-3xl text-brand-cyan">3+</div>
+              <div class="font-space text-[11px] text-brand-muted uppercase tracking-wider mt-0.5">Years Experience</div>
+            </div>
+            <div>
+              <div class="font-sora font-extrabold text-2xl md:text-3xl text-brand-electric">100+</div>
+              <div class="font-space text-[11px] text-brand-muted uppercase tracking-wider mt-0.5">Etsy Designs</div>
+            </div>
+            <div>
+              <div class="font-sora font-extrabold text-2xl md:text-3xl text-brand-violet">BSCS</div>
+              <div class="font-space text-[11px] text-brand-muted uppercase tracking-wider mt-0.5">Computer Science</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Portrait Composition & Floating Interactive Labels -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          
+          <!-- Outer Pulsing Orbit Rings -->
+          <div class="absolute w-[360px] h-[360px] md:w-[440px] md:h-[440px] rounded-full border border-dashed border-brand-electric/25 animate-[spin_40s_linear_infinite] pointer-events-none"></div>
+          <div class="absolute w-[420px] h-[420px] md:w-[500px] md:h-[500px] rounded-full border border-brand-cyan/20 animate-[spin_60s_linear_infinite_reverse] pointer-events-none"></div>
+
+          <!-- Main Portrait Container with 3D Tilt -->
+          <div class="tilt-card relative w-72 sm:w-80 md:w-96 aspect-[4/5] rounded-3xl glass-panel p-3 border-2 border-brand-electric/30 glow-electric overflow-hidden group" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            
+            <!-- Graphic Portrait Canvas / Abstract Designer Composition -->
+            <div class="w-full h-full rounded-2xl bg-gradient-to-b from-brand-surfaceLight via-brand-surface to-[#060810] relative flex flex-col items-center justify-end p-6 overflow-hidden"><div class="absolute inset-0 bg-[radial-gradient(#287BFF_1px,transparent_1px)] [background-size:16px_16px] opacity-25 z-10 pointer-events-none"></div><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFQgIjqJBNZsj9F0Z4wOb59k_lBMY_gekdpwmdGRSF1kpYDm7uvJ6yrgr0n-pZ2ZLnhF7-AlsF8sHfU1GDIaUXcAQNqJumgBmHBOHymAyul1TDZfa_sqS20fkbIdKzrDrDHfbvOakOOw-nBjIH9llvALVf2LWvLTOm-Dco3jDW-ZZkX4K_xqLCQlgNP42HLpQvZTKthcj43I6pO_B1_FDfmjJuvv0s6eRb3eTDD04z3G9Ib-7pgEH6MA" alt="Abdul Ahad Portrait Sketch" class="w-full h-full object-cover object-center rounded-2xl relative z-0 transition-transform duration-500 group-hover:scale-105"><div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-brand-bg/80 via-transparent to-transparent pointer-events-none z-10"></div><div class="absolute inset-0 rounded-2xl border border-brand-cyan/20 pointer-events-none z-10"></div></div>
+
+            <!-- Floating Label 1: Graphic Design -->
+            <div class="absolute -top-3 -left-3 glass-panel px-4 py-2 rounded-xl border border-brand-cyan/40 shadow-lg text-[11px] font-space font-semibold tracking-wider text-brand-cyan flex items-center space-x-2 animate-bounce [animation-duration:4s]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pen-tool" class="lucide lucide-pen-tool w-3.5 h-3.5"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"></path><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"></path><path d="m2.3 2.3 7.286 7.286"></path><circle cx="11" cy="11" r="2"></circle></svg>
+              <span>GRAPHIC DESIGN</span>
+            </div>
+
+            <!-- Floating Label 2: Creative Thinking -->
+            
+
+            <!-- Floating Label 3: Web Development -->
+            <div class="absolute -bottom-3 -right-2 glass-panel px-4 py-2 rounded-xl border border-brand-electric/40 shadow-lg text-[11px] font-space font-semibold tracking-wider text-brand-electric flex items-center space-x-2 animate-bounce [animation-duration:4.5s]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code-2" class="lucide lucide-code-2 w-3.5 h-3.5"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg>
+              <span>WEB DEVELOPMENT</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE ABOUT SECTION -->
+    <section id="about" class="py-28 px-6 md:px-12 relative">
+      <div class="max-w-7xl mx-auto">
+        
+        <!-- Section Header -->
+        <div class="flex flex-col items-start mb-16">
+          <div class="font-space text-xs tracking-[0.3em] uppercase text-brand-cyan mb-3 flex items-center space-x-2">
+            <span class="w-6 h-[1px] bg-brand-cyan"></span>
+            <span>PHILOSOPHY &amp; STORY</span>
+          </div>
+          <h2 class="font-sora font-extrabold text-3xl sm:text-4xl md:text-5xl text-brand-softWhite max-w-3xl leading-tight">
+            “BEHIND EVERY PIXEL, THERE IS AN IDEA.”
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Narrative text -->
+          <div class="lg:col-span-7 glass-panel p-8 md:p-10 rounded-3xl border border-brand-border flex flex-col space-y-6">
+            <p class="font-inter text-lg text-brand-softWhite leading-relaxed">
+              I'm <strong class="text-brand-cyan font-semibold">Abdul Ahad</strong>, a freelance graphic designer and BS Computer Science student from <span class="text-brand-electric font-medium">Rahim Yar Khan, Pakistan</span>.
+            </p>
+            <p class="font-inter text-base text-brand-muted leading-relaxed">
+              With 3 years of Etsy design experience, I specialize in digital design, branding, marketing visuals, and creative content. I am actively expanding my frontend development skills in HTML5, CSS3, JavaScript, and modern frameworks to combine the visual power of design with dynamic, interactive digital technology.
+            </p>
+            <div class="p-6 rounded-2xl bg-brand-surfaceLight/40 border border-brand-border">
+              <div class="font-space text-xs tracking-wider text-brand-cyan uppercase mb-2">Core Philosophy</div>
+              <p class="font-inter text-sm text-brand-softWhite/90 italic">
+                “Design is not just what it looks like and feels like. Design is how it communicates, connects, and stimulates action.”
+              </p>
+            </div>
+            
+            <!-- Language Badges -->
+            <div class="flex items-center space-x-3 pt-2">
+              <span class="font-space text-xs text-brand-muted uppercase">Spoken Languages:</span>
+              <span class="px-3 py-1 rounded-full bg-brand-surface border border-brand-cyan/30 text-xs font-space text-brand-cyan">English (Fluent)</span>
+              <span class="px-3 py-1 rounded-full bg-brand-surface border border-brand-electric/30 text-xs font-space text-brand-electric">Urdu (Native)</span>
+            </div>
+          </div>
+
+          <!-- Personal Information Cards -->
+          <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            
+            <div class="tilt-card glass-panel p-5 rounded-2xl border border-brand-border hover:border-brand-cyan/40 transition-all" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-brand-electric/10 border border-brand-electric/30 flex items-center justify-center text-brand-cyan shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-check" class="lucide lucide-user-check w-5 h-5"><path d="m16 11 2 2 4-4"></path><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </div>
+                <div>
+                  <div class="font-space text-[10px] tracking-wider text-brand-muted uppercase">Full Identity</div>
+                  <div class="font-sora font-bold text-base text-brand-softWhite">Abdul Ahad</div>
+                  <div class="text-xs text-brand-muted">Freelance Designer &amp; Dev Learner</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tilt-card glass-panel p-5 rounded-2xl border border-brand-border hover:border-brand-cyan/40 transition-all" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-5 h-5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div>
+                  <div class="font-space text-[10px] tracking-wider text-brand-muted uppercase">Location</div>
+                  <div class="font-sora font-bold text-base text-brand-softWhite">Rahim Yar Khan</div>
+                  <div class="text-xs text-brand-muted">Punjab, Pakistan</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tilt-card glass-panel p-5 rounded-2xl border border-brand-border hover:border-brand-cyan/40 transition-all" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-brand-violet/10 border border-brand-violet/30 flex items-center justify-center text-brand-violet shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" class="lucide lucide-graduation-cap w-5 h-5"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
+                </div>
+                <div>
+                  <div class="font-space text-[10px] tracking-wider text-brand-muted uppercase">Academic Degree</div>
+                  <div class="font-sora font-bold text-base text-brand-softWhite">BS Computer Science</div>
+                  <div class="text-xs text-brand-muted">Govt. Khawaja Fareed Graduate College</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tilt-card glass-panel p-5 rounded-2xl border border-brand-border hover:border-brand-cyan/40 transition-all" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+              <div class="flex items-center space-x-4">
+                <div class="w-12 h-12 rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="briefcase" class="lucide lucide-briefcase w-5 h-5"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg>
+                </div>
+                <div>
+                  <div class="font-space text-[10px] tracking-wider text-brand-muted uppercase">Design Mastery</div>
+                  <div class="font-sora font-bold text-base text-brand-softWhite">3 Years Experience</div>
+                  <div class="text-xs text-brand-muted">Etsy Shop Products &amp; Branding</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 3: SERVICES — INTERACTIVE CREATIVE STUDIO -->
+    <section id="services" class="py-28 px-6 md:px-12 relative bg-brand-surface/40">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+          <div>
+            <div class="font-space text-xs tracking-[0.3em] uppercase text-brand-cyan mb-3 flex items-center space-x-2">
+              <span class="w-6 h-[1px] bg-brand-cyan"></span>
+              <span>CREATIVE STUDIO</span>
+            </div>
+            <h2 class="font-sora font-extrabold text-3xl sm:text-4xl md:text-5xl text-brand-softWhite">
+              SPECIALIZED SERVICES.
+            </h2>
+          </div>
+          <p class="font-inter text-sm text-brand-muted max-w-md mt-4 md:mt-0">
+            Engineered with high aesthetic standards, conversion focus, and meticulous attention to layout and typography.
+          </p>
+        </div>
+
+        <!-- 6 Interactive Service Cards in Asymmetrical Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <!-- Card 1: Graphic Design -->
+          <div class="tilt-card glass-panel p-8 rounded-3xl border border-brand-border relative overflow-hidden group hover:border-brand-cyan/60" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <div class="w-14 h-14 rounded-2xl bg-brand-electric/15 border border-brand-electric/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 group-hover:bg-brand-cyan group-hover:text-brand-bg transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="palette" class="lucide lucide-palette w-7 h-7"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+            </div>
+            <div class="font-space text-xs tracking-widest text-brand-cyan uppercase mb-2">01 / VISUAL CRAFT</div>
+            <h3 class="font-sora font-extrabold text-2xl text-brand-softWhite mb-3 group-hover:text-brand-cyan transition-colors">
+              Graphic Design
+            </h3>
+            <p class="font-inter text-sm text-brand-muted leading-relaxed mb-6">
+              High-impact visual communication, marketing assets, custom illustrations, and digital collateral that capture attention instantly.
+            </p>
+            <div class="flex items-center text-xs font-space font-semibold text-brand-cyan group-hover:translate-x-2 transition-transform duration-300">
+              <span>EXPLORE CAPABILITIES</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </div>
+          </div>
+
+          <!-- Card 2: Logo & Branding -->
+          <div class="tilt-card glass-panel p-8 rounded-3xl border border-brand-border relative overflow-hidden group hover:border-brand-electric/60" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <div class="w-14 h-14 rounded-2xl bg-brand-violet/15 border border-brand-violet/30 flex items-center justify-center text-brand-violet mb-6 group-hover:scale-110 group-hover:bg-brand-violet group-hover:text-brand-bg transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="feather" class="lucide lucide-feather w-7 h-7"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"></path><path d="M16 8 2 22"></path><path d="M17.5 15H9"></path></svg>
+            </div>
+            <div class="font-space text-xs tracking-widest text-brand-violet uppercase mb-2">02 / IDENTITY</div>
+            <h3 class="font-sora font-extrabold text-2xl text-brand-softWhite mb-3 group-hover:text-brand-violet transition-colors">
+              Logo &amp; Branding Design
+            </h3>
+            <p class="font-inter text-sm text-brand-muted leading-relaxed mb-6">
+              Memorable emblems, cohesive brand guidelines, typographic harmony, color psychology, and unified corporate identity packages.
+            </p>
+            <div class="flex items-center text-xs font-space font-semibold text-brand-violet group-hover:translate-x-2 transition-transform duration-300">
+              <span>EXPLORE CAPABILITIES</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </div>
+          </div>
+
+          <!-- Card 3: Social Media Design -->
+          <div class="tilt-card glass-panel p-8 rounded-3xl border border-brand-border relative overflow-hidden group hover:border-brand-cyan/60" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <div class="w-14 h-14 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 group-hover:bg-brand-cyan group-hover:text-brand-bg transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" class="lucide lucide-share-2 w-7 h-7"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+            </div>
+            <div class="font-space text-xs tracking-widest text-brand-cyan uppercase mb-2">03 / SOCIAL ENGAGEMENT</div>
+            <h3 class="font-sora font-extrabold text-2xl text-brand-softWhite mb-3 group-hover:text-brand-cyan transition-colors">
+              Social Media Design
+            </h3>
+            <p class="font-inter text-sm text-brand-muted leading-relaxed mb-6">
+              Scroll-stopping Instagram carousels, engaging Facebook banners, LinkedIn thought-leadership templates, and viral post graphics.
+            </p>
+            <div class="flex items-center text-xs font-space font-semibold text-brand-cyan group-hover:translate-x-2 transition-transform duration-300">
+              <span>EXPLORE CAPABILITIES</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </div>
+          </div>
+
+          <!-- Card 4: YouTube Thumbnail Design -->
+          <div class="tilt-card glass-panel p-8 rounded-3xl border border-brand-border relative overflow-hidden group hover:border-brand-electric/60" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <div class="w-14 h-14 rounded-2xl bg-brand-electric/15 border border-brand-electric/30 flex items-center justify-center text-brand-electric mb-6 group-hover:scale-110 group-hover:bg-brand-electric group-hover:text-brand-bg transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="youtube" class="lucide lucide-youtube w-7 h-7"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+            </div>
+            <div class="font-space text-xs tracking-widest text-brand-electric uppercase mb-2">04 / HIGH CTR VISUALS</div>
+            <h3 class="font-sora font-extrabold text-2xl text-brand-softWhite mb-3 group-hover:text-brand-electric transition-colors">
+              YouTube Thumbnail Design
+            </h3>
+            <p class="font-inter text-sm text-brand-muted leading-relaxed mb-6">
+              Emotion-driven thumbnail compositions, high-contrast typography, facial expressions enhancement, and CTR-maximizing artwork.
+            </p>
+            <div class="flex items-center text-xs font-space font-semibold text-brand-electric group-hover:translate-x-2 transition-transform duration-300">
+              <span>EXPLORE CAPABILITIES</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </div>
+          </div>
+
+          <!-- Card 5: Etsy Digital Templates -->
+          <div class="tilt-card glass-panel p-8 rounded-3xl border border-brand-border relative overflow-hidden group hover:border-brand-violet/60" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <div class="w-14 h-14 rounded-2xl bg-brand-violet/15 border border-brand-violet/30 flex items-center justify-center text-brand-violet mb-6 group-hover:scale-110 group-hover:bg-brand-violet group-hover:text-brand-bg transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shopping-bag" class="lucide lucide-shopping-bag w-7 h-7"><path d="M16 10a4 4 0 0 1-8 0"></path><path d="M3.103 6.034h17.794"></path><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path></svg>
+            </div>
+            <div class="font-space text-xs tracking-widest text-brand-violet uppercase mb-2">05 / 3 YEARS EXPERIENCE</div>
+            <h3 class="font-sora font-extrabold text-2xl text-brand-softWhite mb-3 group-hover:text-brand-violet transition-colors">
+              Etsy Digital Templates
+            </h3>
+            <p class="font-inter text-sm text-brand-muted leading-relaxed mb-6">
+              Editable Canva templates, digital planners, stationery, invitation kits, and passive digital assets built for top commercial ratings.
+            </p>
+            <div class="flex items-center text-xs font-space font-semibold text-brand-violet group-hover:translate-x-2 transition-transform duration-300">
+              <span>EXPLORE CAPABILITIES</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </div>
+          </div>
+
+          <!-- Card 6: Real Estate Marketing Design -->
+          <div class="tilt-card glass-panel p-8 rounded-3xl border border-brand-border relative overflow-hidden group hover:border-brand-cyan/60" style="transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px);">
+            <div class="w-14 h-14 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/30 flex items-center justify-center text-brand-cyan mb-6 group-hover:scale-110 group-hover:bg-brand-cyan group-hover:text-brand-bg transition-all duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="home" class="lucide lucide-home w-7 h-7"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            </div>
+            <div class="font-space text-xs tracking-widest text-brand-cyan uppercase mb-2">06 / PROPERTY BRANDING</div>
+            <h3 class="font-sora font-extrabold text-2xl text-brand-softWhite mb-3 group-hover:text-brand-cyan transition-colors">
+              Real Estate Marketing Design
+            </h3>
+            <p class="font-inter text-sm text-brand-muted leading-relaxed mb-6">
+              Luxury listing flyers, property brochures, open-house social templates, agent branding, and high-end digital real estate brochures.
+            </p>
+            <div class="flex items-center text-xs font-space font-semibold text-brand-cyan group-hover:translate-x-2 transition-transform duration-300">
+              <span>EXPLORE CAPABILITIES</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" class="lucide lucide-arrow-right w-3.5 h-3.5 ml-2"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: SKILLS — CREATIVE CONTROL CENTER -->
+    <section id="skills" class="py-28 px-6 md:px-12 relative">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col items-start mb-16">
+          <div class="font-space text-xs tracking-[0.3em] uppercase text-brand-cyan mb-3 flex items-center space-x-2">
+            <span class="w-6 h-[1px] bg-brand-cyan"></span>
+            <span>CAPABILITIES MATRIX</span>
+          </div>
+          <h2 class="font-sora font-extrabold text-3xl sm:text-4xl md:text-5xl text-brand-softWhite">
+            CREATIVE CONTROL CENTER.
+          </h2>
+          <p class="font-inter text-sm text-brand-muted max-w-xl mt-3">
+            An overview of core proficiencies across Graphic Design, Web Development, and Digital Media.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          <!-- Category 1: Graphic & Creative Design -->
+          <div class="glass-panel p-8 rounded-3xl border border-brand-border flex flex-col justify-between hover:border-brand-cyan/40 transition-all">
+            <div>
+              <div class="flex items-center space-x-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-brand-cyan/15 text-brand-cyan flex items-center justify-center font-bold">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pen-tool" class="lucide lucide-pen-tool w-5 h-5"><path d="M15.707 21.293a1 1 0 0 1-1.414 0l-1.586-1.586a1 1 0 0 1 0-1.414l5.586-5.586a1 1 0 0 1 1.414 0l1.586 1.586a1 1 0 0 1 0 1.414z"></path><path d="m18 13-1.375-6.874a1 1 0 0 0-.746-.776L3.235 2.028a1 1 0 0 0-1.207 1.207L5.35 15.879a1 1 0 0 0 .776.746L13 18"></path><path d="m2.3 2.3 7.286 7.286"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                </div>
+                <div>
+                  <h3 class="font-sora font-bold text-lg text-brand-softWhite">Graphic &amp; Creative Design</h3>
+                  <div class="font-space text-[10px] text-brand-cyan uppercase tracking-widest">Primary Domain</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5">
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Graphic Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Logo Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Social Media Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">YouTube Thumbnail Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Canva Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Real Estate Marketing</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Digital Templates</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Branding Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-cyan hover:text-brand-cyan transition-colors">Marketing Materials</span>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-space text-brand-muted">
+              <span>9 SPECIALIZATIONS</span>
+              <span class="text-brand-cyan font-semibold">ETSY VERIFIED</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Web Development -->
+          <div class="glass-panel p-8 rounded-3xl border border-brand-border flex flex-col justify-between hover:border-brand-electric/40 transition-all">
+            <div>
+              <div class="flex items-center space-x-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-brand-electric/15 text-brand-electric flex items-center justify-center font-bold">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="code" class="lucide lucide-code w-5 h-5"><path d="m16 18 6-6-6-6"></path><path d="m8 6-6 6 6 6"></path></svg>
+                </div>
+                <div>
+                  <h3 class="font-sora font-bold text-lg text-brand-softWhite">Web Development</h3>
+                  <div class="font-space text-[10px] text-brand-electric uppercase tracking-widest">Active Progression</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5">
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-electric hover:text-brand-electric transition-colors">HTML5</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-electric hover:text-brand-electric transition-colors">CSS3</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-electric hover:text-brand-electric transition-colors">JavaScript</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-electric hover:text-brand-electric transition-colors">Responsive Web Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-electric hover:text-brand-electric transition-colors">Website Layout Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-electric hover:text-brand-electric transition-colors">Frontend Development</span>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-space text-brand-muted">
+              <span>6 CORE DISCIPLINES</span>
+              <span class="text-brand-electric font-semibold">BSCS BACKED</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Additional Creative & Strategic Skills -->
+          <div class="glass-panel p-8 rounded-3xl border border-brand-border flex flex-col justify-between hover:border-brand-violet/40 transition-all">
+            <div>
+              <div class="flex items-center space-x-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-brand-violet/15 text-brand-violet flex items-center justify-center font-bold">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles w-5 h-5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg>
+                </div>
+                <div>
+                  <h3 class="font-sora font-bold text-lg text-brand-softWhite">Additional Capabilities</h3>
+                  <div class="font-space text-[10px] text-brand-violet uppercase tracking-widest">Strategy &amp; Media</div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2.5">
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-violet hover:text-brand-violet transition-colors">Video Editing</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-violet hover:text-brand-violet transition-colors">Creative Thinking</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-violet hover:text-brand-violet transition-colors">Visual Communication</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-violet hover:text-brand-violet transition-colors">Content Design</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-violet hover:text-brand-violet transition-colors">Digital Marketing Creatives</span>
+                <span class="px-3.5 py-2 rounded-xl bg-brand-surfaceLight border border-brand-border text-xs font-space text-brand-softWhite hover:border-brand-violet hover:text-brand-violet transition-colors">Client Communication</span>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t border-brand-border/60 flex items-center justify-between text-xs font-space text-brand-muted">
+              <span>6 SKILLS</span>
+              <span class="text-brand-violet font-semibold">CLIENT DRIVEN</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 5: PROFESSIONAL EXPERIENCE -->
+    <section id="experience" class="py-28 px-6 md:px-12 relative bg-brand-surface/40">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col items-start mb-16">
+          <div class="font-space text-xs tracking-[0.3em] uppercase text-brand-cyan mb-3 flex items-center space-x-2">
+            <span class="w-6 h-[1px] bg-brand-cyan"></span>
+            <span>CHRONOLOGY</span>
+          </div>
+          <h2 class="font-sora font-extrabold text-3xl sm:text-4xl md:text-5xl text-brand-softWhite">
+            MY CREATIVE JOURNEY.
+          </h2>
+        </div>
+
+        <!-- Interactive Timeline Layout -->
+        <div class="relative border-l-2 border-brand-cyan/30 ml-4 md:ml-8 pl-8 md:pl-12 space-y-12">
+          
+          <!-- Experience Milestone Item -->
+          <div class="relative group">
+            <!-- Timeline Pin Dot -->
+            <div class="absolute -left-[41px] md:-left-[57px] top-1.5 w-6 h-6 rounded-full bg-brand-bg border-2 border-brand-cyan flex items-center justify-center glow-cyan">
+              <span class="w-2 h-2 rounded-full bg-brand-cyan animate-pulse"></span>
+            </div>
+
+            <div class="glass-panel p-8 rounded-3xl border border-brand-border hover:border-brand-cyan/50 transition-all duration-300">
+              <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+                <div>
+                  <span class="px-3 py-1 rounded-full bg-brand-cyan/15 border border-brand-cyan/30 text-xs font-space text-brand-cyan uppercase">3 Years of Proven Experience</span>
+                  <h3 class="font-sora font-extrabold text-2xl text-brand-softWhite mt-2">Freelance Graphic Designer &amp; Etsy Designer</h3>
+                </div>
+                <div class="text-right">
+                  <div class="font-space text-sm text-brand-cyan font-semibold">2021 — PRESENT</div>
+                  <div class="text-xs text-brand-muted">Remote &amp; Global Clients</div>
+                </div>
+              </div>
+
+              <p class="font-inter text-base text-brand-muted leading-relaxed max-w-3xl">
+                Creating digital products, Etsy designs, branding assets, and professional marketing materials while continuously exploring new creative approaches and frontend development technologies.
+              </p>
+
+              <!-- Milestone highlights -->
+              <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-brand-border/60">
+                <div class="flex items-center space-x-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-4 h-4 text-brand-cyan shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                  <span class="text-xs font-space text-brand-softWhite">Etsy Digital Templates</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-4 h-4 text-brand-cyan shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                  <span class="text-xs font-space text-brand-softWhite">Branding Packages</span>
+                </div>
+                <div class="flex items-center space-x-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-4 h-4 text-brand-cyan shrink-0"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                  <span class="text-xs font-space text-brand-softWhite">Frontend UI Exploration</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 6: PROJECT GALLERY — IMMERSIVE CREATIVE SHOWCASE -->
+    <section id="projects" class="py-28 px-6 md:px-12 relative">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+          <div>
+            <div class="font-space text-xs tracking-[0.3em] uppercase text-brand-cyan mb-3 flex items-center space-x-2">
+              <span class="w-6 h-[1px] bg-brand-cyan"></span>
+              <span>CURATED ARCHIVE</span>
+            </div>
+            <h2 class="font-sora font-extrabold text-3xl sm:text-4xl md:text-5xl text-brand-softWhite">
+              MY WORK. MY CREATIVE WORLD.
+            </h2>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex flex-wrap items-center gap-2 mt-6 md:mt-0 font-space text-xs" id="gallery-filters">
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl bg-brand-cyan text-brand-bg font-bold transition-all" data-filter="all">ALL</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl glass-panel text-brand-muted hover:text-brand-cyan hover:border-brand-cyan transition-all" data-filter="branding">BRANDING</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl glass-panel text-brand-muted hover:text-brand-cyan hover:border-brand-cyan transition-all" data-filter="social">SOCIAL MEDIA</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl glass-panel text-brand-muted hover:text-brand-cyan hover:border-brand-cyan transition-all" data-filter="thumbnails">THUMBNAILS</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl glass-panel text-brand-muted hover:text-brand-cyan hover:border-brand-cyan transition-all" data-filter="etsy">ETSY</button>
+            <button class="gallery-filter-btn px-4 py-2 rounded-xl glass-panel text-brand-muted hover:text-brand-cyan hover:border-brand-cyan transition-all" data-filter="realestate">REAL ESTATE</button>
+          </div>
+        </div>
+
+        <!-- Asymmetrical Project Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projects-container"><!-- Project 1: Real Estate Marketing - Willow Creek Feature -->
+<div class="project-item tilt-card glass-panel rounded-3xl overflow-hidden border border-brand-border group hover:border-brand-cyan/60 p-5" data-category="realestate">
+  <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-4 bg-brand-surfaceLight">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcsuppaRjANKQzSDu1zXX-NokqA3toxcSy3lENqTeHbb6cArFXT41ip_mMRQRaUnQWeKlrUHDuqOmIxZZahLp_k4efbj0txqgCbk3Jbpc5LfBZpADQ9ouwyTe_RsZxxoaFryrF8rwlZTar-7UUqHsh6JbGMzb_dfqqNXZBIY8RbQ7QjjiSZEZHnjDTB4CxMNd0VjBu1s_vX5MWWDOl8a4eJitFPmWJw66iDU5p14BHw_m1l2bCH2hOOQ" alt="Willow Creek Luxury Property Feature" class="w-full h-full object-cover object-top rounded-2xl group-hover:scale-105 transition-transform duration-500 border border-brand-cyan/20">
+    <div class="absolute top-3 right-3 px-3 py-1 rounded-full glass-panel text-[10px] font-space text-brand-cyan uppercase backdrop-blur-md border border-brand-cyan/30">REAL ESTATE MARKETING</div>
+  </div>
+  <div>
+    <div class="font-space text-xs text-brand-muted uppercase tracking-wider mb-1">Luxury Listing Collateral</div>
+    <h3 class="font-sora font-bold text-xl text-brand-softWhite group-hover:text-brand-cyan transition-colors">
+      Willow Creek Luxury Property Feature
+    </h3>
+    <p class="font-inter text-xs text-brand-muted mt-2 leading-relaxed">
+      High-converting listing flyers, modern luxury brochures, and social open-house kits for prime real estate.
+    </p>
+  </div>
+</div>
+
+<!-- Project 2: Etsy Digital Products - Berry First Birthday -->
+<div class="project-item tilt-card glass-panel rounded-3xl overflow-hidden border border-brand-border group hover:border-brand-cyan/60 p-5" data-category="etsy">
+  <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-4 bg-brand-surfaceLight">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9tmrYSVR2k90zN_VBcBwOKJbAXJ2PsWFF6cOVY4GYZQ7iiKWBEW7CPip9ng026cbT-DOwxUvMip2cxL-gJAzrCAFeXNlZRv3pTTSctc--L7MDL14UFl1VvSjkv9VW-ZCOVgMx5cShlVLJ47lGW7hBPAJ0m6X4tXHeack_Pg8mt5Jgwwse72-r-u2VJzchqCxLzQHPcdPENcU53plNZLSMojA1j_Y2pxMdlkFLs30I-kKVfiIeXd9jRA" alt="Amelia's Berry 1st Birthday Invite" class="w-full h-full object-cover object-top rounded-2xl group-hover:scale-105 transition-transform duration-500 border border-brand-cyan/20">
+    <div class="absolute top-3 right-3 px-3 py-1 rounded-full glass-panel text-[10px] font-space text-brand-cyan uppercase backdrop-blur-md border border-brand-cyan/30">ETSY / CANVA TEMPLATES</div>
+  </div>
+  <div>
+    <div class="font-space text-xs text-brand-muted uppercase tracking-wider mb-1">Etsy Digital Assets</div>
+    <h3 class="font-sora font-bold text-xl text-brand-softWhite group-hover:text-brand-cyan transition-colors">
+      Amelia's Berry 1st Birthday Invite
+    </h3>
+    <p class="font-inter text-xs text-brand-muted mt-2 leading-relaxed">
+      Custom illustrated editable Canva invitation templates, printable cards, and stationery.
+    </p>
+  </div>
+</div>
+
+<!-- Project 3: Etsy Digital Products - Luxury Wedding Suite -->
+<div class="project-item tilt-card glass-panel rounded-3xl overflow-hidden border border-brand-border group hover:border-brand-violet/60 p-5" data-category="etsy">
+  <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-4 bg-brand-surfaceLight">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAok8_5ZML0gj_sV_r4lIAYHbITo-_dyb8V9o9s5qgKrfeld1qiX_uW__51fi5p4owwd5zgBFlXJ-FmP-RCs5of2vhuIb9csEfTsgbJIX28xiWNxEwLPLYBGBSy4GXv1X6dG50gaqLN-HBsBWgbTmN1jhNndezBcg8yXF0sM23MVZuQeSZ40hCMrHpbpxlugbfNv37htOKYyQrR9bVzU4zIL9T97uG0LpMz-SG83Kj3YLS2qmA6-LtoeQ" alt="Oliver &amp; Amelia Luxury Wedding Invitation" class="w-full h-full object-cover object-top rounded-2xl group-hover:scale-105 transition-transform duration-500 border border-brand-violet/20">
+    <div class="absolute top-3 right-3 px-3 py-1 rounded-full glass-panel text-[10px] font-space text-brand-violet uppercase backdrop-blur-md border border-brand-violet/30">ETSY / WEDDING SUITE</div>
+  </div>
+  <div>
+    <div class="font-space text-xs text-brand-muted uppercase tracking-wider mb-1">Stationery &amp; Printables</div>
+    <h3 class="font-sora font-bold text-xl text-brand-softWhite group-hover:text-brand-violet transition-colors">
+      Oliver &amp; Amelia Luxury Wedding Invitation
+    </h3>
+    <p class="font-inter text-xs text-brand-muted mt-2 leading-relaxed">
+      Intricate Victorian filigree, gold &amp; sage foil invitation template and wedding stationery package.
+    </p>
+  </div>
+</div>
+
+<!-- Project 4: Real Estate Agent Branding - Home Buying Guide -->
+<div class="project-item tilt-card glass-panel rounded-3xl overflow-hidden border border-brand-border group hover:border-brand-electric/60 p-5" data-category="realestate">
+  <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-4 bg-brand-surfaceLight">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOS6JAwW1UYfysbNYYWWnypCTu400uSYdbaX55rfwvVNGZyzdYKLCTCYqYtFV7kZDMtRUlH00QuZGXIB31xibp2wbHHjEvFTRdkbIQTZnSIGBTWuUoMClEI6ipyN0DcvNMIFltthJnGmrgUK136Tv7HKsQKdSScBBHuvbf69GLrit7vsEnz8PpIdmLWUaGDYwUTp06ro8EIAjkRMBanaexZOjq6gUdxhO0jRbITY-z7GSjHojUn6VkYw" alt="Ella Parker - Home Buying Guide &amp; Realtor Agent Branding Kit" class="w-full h-full object-cover object-top rounded-2xl group-hover:scale-105 transition-transform duration-500 border border-brand-electric/20">
+    <div class="absolute top-3 right-3 px-3 py-1 rounded-full glass-panel text-[10px] font-space text-brand-electric uppercase backdrop-blur-md border border-brand-electric/30">AGENT BRANDING</div>
+  </div>
+  <div>
+    <div class="font-space text-xs text-brand-muted uppercase tracking-wider mb-1">Realtor Marketing Kit</div>
+    <h3 class="font-sora font-bold text-xl text-brand-softWhite group-hover:text-brand-electric transition-colors">
+      Home Buying Guide &amp; Agent Branding Kit
+    </h3>
+    <p class="font-inter text-xs text-brand-muted mt-2 leading-relaxed">
+      Comprehensive client guide presentation, consultation kits, and professional realtor branding collateral.
+    </p>
+  </div>
+</div>
+
+<!-- Project 5: Real Estate Collateral - Next Home Guidebook -->
+<div class="project-item tilt-card glass-panel rounded-3xl overflow-hidden border border-brand-border group hover:border-brand-electric/60 p-5" data-category="realestate">
+  <div class="relative aspect-[16/10] overflow-hidden rounded-2xl mb-4 bg-brand-surfaceLight">
+    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7HPWcCRx4rS2vJOOtQW6FclovCJHNjd5S4MeQ1cICNuFVP-EjRGY86RXFZ-cjd20M1Va3Eys5x11r2exmXobxeQKvc386EXj4tfZg3DZ2VR19j-RS6sqKWJEyB74cDyR2_SjD0FAnunoTDME-B2vl1wjb12_OrqcrnWcY5SETtHLP7ETrD2I4CuHNgCgn60ygk0hQMlw-hP6gjnMNVa2Ad5cXPxSHdtb7daRfwLV9FCHMfhPqOs-FLw" alt="Buying Your Next Home - Modern Realtor Guidebook &amp; Social Collateral" class="w-full h-full object-cover object-top rounded-2xl group-hover:scale-105 transition-transform duration-500 border border-brand-electric/20">
+    <div class="absolute top-3 right-3 px-3 py-1 rounded-full glass-panel text-[10px] font-space text-brand-electric uppercase backdrop-blur-md border border-brand-electric/30">REAL ESTATE BRANDING</div>
+  </div>
+  <div>
+    <div class="font-space text-xs text-brand-muted uppercase tracking-wider mb-1">Editorial &amp; Social Assets</div>
+    <h3 class="font-sora font-bold text-xl text-brand-softWhite group-hover:text-brand-electric transition-colors">
+      Buying Your Next Home Guidebook
+    </h3>
+    <p class="font-inter text-xs text-brand-muted mt-2 leading-relaxed">
+      Modern realtor guidebook, social media announcements, and digital buyer journey marketing suite.
+    </p>
+  </div>
+</div>
+
+<!-- Project 6: YouTube Thumbnail Suite -->
+<div class="project-item tilt-card glass-panel rounded-3xl overflow-hidden border border-brand-border group hover:border-brand-violet/60 p-5" data-category="thumbnails">
+  <div class="relative aspect-[16/10] bg-gradient-to-tr from-brand-deepBlue via-brand-surface to-brand-violet/20 flex items-center justify-center p-8 overflow-hidden rounded-2xl mb-4">
+    <div class="w-24 h-24 rounded-2xl bg-brand-violet/15 border border-brand-violet/30 flex items-center justify-center text-brand-violet group-hover:scale-110 group-hover:rotate-6 transition-all duration-500 shadow-[0_0_30px_rgba(144,103,255,0.2)]">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="youtube" class="lucide lucide-youtube w-12 h-12"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3z"></path></svg>
+    </div>
+    <div class="absolute top-3 right-3 px-3 py-1 rounded-full glass-panel text-[10px] font-space text-brand-violet uppercase">THUMBNAILS</div>
+  </div>
+  <div>
+    <div class="font-space text-xs text-brand-muted uppercase tracking-wider mb-1">Click-Through Engine</div>
+    <h3 class="font-sora font-bold text-xl text-brand-softWhite group-hover:text-brand-violet transition-colors">
+      YouTube Thumbnail Collection
+    </h3>
+    <p class="font-inter text-xs text-brand-muted mt-2 leading-relaxed">
+      High-converting thumbnail suites engineered with color psychology and bold focal cues.
+    </p>
+  </div>
+</div></div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 7: EDUCATION SECTION -->
+    <section id="education" class="py-24 px-6 md:px-12 relative bg-brand-surface/40">
+      <div class="max-w-5xl mx-auto">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl border border-brand-cyan/30 relative overflow-hidden glow-cyan">
+          
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+            <div class="flex items-start space-x-6">
+              <div class="w-16 h-16 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/40 text-brand-cyan flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" class="lucide lucide-graduation-cap w-8 h-8"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
+              </div>
+              <div>
+                <div class="font-space text-xs tracking-widest text-brand-cyan uppercase mb-1">ACADEMIC FOUNDATION</div>
+                <h3 class="font-sora font-extrabold text-2xl md:text-3xl text-brand-softWhite">
+                  BS Computer Science (BSCS)
+                </h3>
+                <p class="font-inter text-sm md:text-base text-brand-muted mt-2">
+                  Govt. Khawaja Fareed Graduate College, Rahim Yar Khan
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 py-3 rounded-2xl bg-brand-bg/80 border border-brand-border text-center shrink-0">
+              <div class="font-space text-xs text-brand-muted uppercase">STATUS</div>
+              <div class="font-sora font-bold text-sm text-brand-cyan">UNDERGRADUATE</div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-brand-border/60 flex flex-wrap items-center justify-between gap-4 text-xs font-space text-brand-muted">
+            <span>“ALWAYS LEARNING. ALWAYS CREATING.”</span>
+            <span class="text-brand-softWhite">Merging Computer Science Logic with Creative Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: CONTACT — CONNECT WITH CREATIVITY -->
+    <section id="contact" class="py-28 px-6 md:px-12 relative">
+      <div class="max-w-7xl mx-auto">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          <!-- Contact Left Narrative -->
+          <div class="lg:col-span-6 flex flex-col space-y-6">
+            <div class="font-space text-xs tracking-[0.3em] uppercase text-brand-cyan flex items-center space-x-2">
+              <span class="w-6 h-[1px] bg-brand-cyan"></span>
+              <span>START A CONVERSATION</span>
+            </div>
+
+            <h2 class="font-sora font-extrabold text-4xl sm:text-5xl md:text-6xl text-brand-softWhite leading-tight">
+              LET'S CREATE SOMETHING <span class="text-gradient">EXTRAORDINARY.</span>
+            </h2>
+
+            <p class="font-inter text-base text-brand-muted leading-relaxed max-w-lg">
+              Whether you need standout graphic branding, high-converting Etsy templates, social media designs, or web development collaboration, I am ready to bring your vision to life.
+            </p>
+
+            <!-- Social Links Matrix -->
+            <div class="pt-4 flex flex-col space-y-4">
+              <div class="font-space text-xs tracking-wider uppercase text-brand-muted">Direct Communication &amp; Socials</div>
+              
+              <div class="flex flex-wrap gap-3">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-panel border border-brand-border hover:border-brand-cyan text-xs font-space text-brand-softWhite hover:text-brand-cyan flex items-center space-x-2 transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-circle" class="lucide lucide-message-circle w-4 h-4 text-brand-cyan"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>
+                  <span>WhatsApp</span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-panel border border-brand-border hover:border-brand-electric text-xs font-space text-brand-softWhite hover:text-brand-electric flex items-center space-x-2 transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="linkedin" class="lucide lucide-linkedin w-4 h-4 text-brand-electric"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                  <span>LinkedIn</span>
+                </a>
+
+                <!-- Behance -->
+                <a href="https://behance.net/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-panel border border-brand-border hover:border-brand-violet text-xs font-space text-brand-softWhite hover:text-brand-violet flex items-center space-x-2 transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="palette" class="lucide lucide-palette w-4 h-4 text-brand-violet"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"></path><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>
+                  <span>Behance</span>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-panel border border-brand-border hover:border-pink-500 text-xs font-space text-brand-softWhite hover:text-pink-400 flex items-center space-x-2 transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="instagram" class="lucide lucide-instagram w-4 h-4 text-pink-400"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                  <span>Instagram</span>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl glass-panel border border-brand-border hover:border-brand-electric text-xs font-space text-brand-softWhite hover:text-brand-electric flex items-center space-x-2 transition-all">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="facebook" class="lucide lucide-facebook w-4 h-4 text-brand-electric"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                  <span>Facebook</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Location Badge -->
+            <div class="pt-4 flex items-center space-x-3 text-xs font-space text-brand-muted">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="map-pin" class="lucide lucide-map-pin w-4 h-4 text-brand-cyan"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>Rahim Yar Khan, Punjab, Pakistan</span>
+            </div>
+
+          </div>
+
+          <!-- Contact Form with Validation -->
+          <div class="lg:col-span-6 glass-panel p-8 md:p-10 rounded-3xl border border-brand-border relative">
+            <form id="contact-form" class="flex flex-col space-y-5" onsubmit="event.preventDefault(); handleFormSubmit();">
+              <div>
+                <label for="contact-name" class="block font-space text-xs tracking-wider uppercase text-brand-muted mb-2">Your Name</label>
+                <input type="text" id="contact-name" required="" placeholder="e.g. Alex Morgan" class="w-full px-4 py-3.5 rounded-xl bg-brand-surfaceLight/60 border border-brand-border text-brand-softWhite text-sm focus:outline-none focus:border-brand-cyan transition-colors">
+              </div>
+
+              <div>
+                <label for="contact-email" class="block font-space text-xs tracking-wider uppercase text-brand-muted mb-2">Email Address</label>
+                <input type="email" id="contact-email" required="" placeholder="alex@company.com" class="w-full px-4 py-3.5 rounded-xl bg-brand-surfaceLight/60 border border-brand-border text-brand-softWhite text-sm focus:outline-none focus:border-brand-cyan transition-colors">
+              </div>
+
+              <div>
+                <label for="contact-subject" class="block font-space text-xs tracking-wider uppercase text-brand-muted mb-2">Project Subject</label>
+                <input type="text" id="contact-subject" required="" placeholder="Branding / Etsy Templates / Web Dev" class="w-full px-4 py-3.5 rounded-xl bg-brand-surfaceLight/60 border border-brand-border text-brand-softWhite text-sm focus:outline-none focus:border-brand-cyan transition-colors">
+              </div>
+
+              <div>
+                <label for="contact-message" class="block font-space text-xs tracking-wider uppercase text-brand-muted mb-2">Message</label>
+                <textarea id="contact-message" rows="4" required="" placeholder="Tell me about your timeline, ideas, and goals..." class="w-full px-4 py-3.5 rounded-xl bg-brand-surfaceLight/60 border border-brand-border text-brand-softWhite text-sm focus:outline-none focus:border-brand-cyan transition-colors resize-none"></textarea>
+              </div>
+
+              <button type="submit" id="submit-btn" class="magnetic-btn w-full py-4 rounded-xl font-space text-sm font-bold tracking-wider text-brand-bg bg-gradient-to-r from-brand-cyan to-brand-electric hover:shadow-[0_0_25px_rgba(0,245,212,0.5)] flex items-center justify-center space-x-2 transition-all duration-300">
+                <span>SEND MESSAGE</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="send" class="lucide lucide-send w-4 h-4"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg>
+              </button>
+
+              <div id="form-feedback" class="hidden text-center text-xs font-space text-brand-cyan pt-2">
+                ✓ Message received! I will get back to you shortly.
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-6 md:px-12 border-t border-brand-border/60 relative bg-brand-bg">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-brand-cyan/20 border border-brand-cyan/40 flex items-center justify-center font-sora font-extrabold text-brand-cyan text-sm">
+            AA
+          </div>
+          <span class="font-sora font-bold text-sm text-brand-softWhite">ABDUL AHAD</span>
+        </div>
+
+        <div class="font-space text-xs text-brand-muted text-center">
+          © <span id="current-year">2026</span> Abdul Ahad. Neural Motion Creative Portfolio. All Rights Reserved.
+        </div>
+
+        <div class="flex items-center space-x-6 font-space text-xs text-brand-muted">
+          <a href="#hero" class="hover:text-brand-cyan transition-colors">BACK TO TOP</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set Year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. PRELOADER LOGIC
+    window.addEventListener('load', () => {
+      const mark = document.getElementById('preloader-mark');
+      const name = document.getElementById('preloader-name');
+      const bar = document.getElementById('preloader-bar');
+      const preloader = document.getElementById('preloader');
+
+      setTimeout(() => {
+        mark.classList.remove('opacity-0', 'translate-y-4');
+        bar.style.width = '60%';
+      }, 150);
+
+      setTimeout(() => {
+        name.classList.remove('opacity-0', 'translate-y-3');
+        bar.style.width = '100%';
+      }, 500);
+
+      setTimeout(() => {
+        preloader.classList.add('loaded');
+      }, 1000);
+    });
+
+    // 2. MOUSE TRACKING & LIGHT FIELD (Layer 3)
+    const cursorLight = document.getElementById('cursor-light');
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let currentX = mouseX;
+    let currentY = mouseY;
+
+    window.addEventListener('pointermove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    function updateCursorLight() {
+      // Smooth lerp
+      currentX += (mouseX - currentX) * 0.12;
+      currentY += (mouseY - currentY) * 0.12;
+      if (cursorLight) {
+        cursorLight.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+      }
+      requestAnimationFrame(updateCursorLight);
+    }
+    updateCursorLight();
+
+    // 3. ADVANCED GENERATIVE PARTICLE ENGINE (Layer 1)
+    const canvas = document.getElementById('neural-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let particles = [];
+    const isMobile = window.innerWidth < 768;
+    const particleCount = isMobile ? 40 : 100;
+    const maxDistance = isMobile ? 90 : 140;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.7;
+        this.vy = (Math.random() - 0.5) * 0.7;
+        this.radius = Math.random() * 2 + 1;
+        this.color = Math.random() > 0.4 ? '#00F5D4' : '#287BFF';
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Bounce on boundaries
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        // Mouse attraction/repulsion
+        const dx = mouseX - this.x;
+        const dy = mouseY - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 180) {
+          const force = (180 - dist) / 180;
+          this.x -= (dx / dist) * force * 1.5;
+          this.y -= (dy / dist) * force * 1.5;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+
+    // Initialize particles
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new Particle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Connect particles
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < maxDistance) {
+            const alpha = 1 - (dist / maxDistance);
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(40, 123, 255, ${alpha * 0.22})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // 4. 3D CARD PERSPECTIVE TILT
+    const cards = document.querySelectorAll('.tilt-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        const rotateX = -(y / (rect.height / 2)) * 8;
+        const rotateY = (x / (rect.width / 2)) * 8;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 5. GALLERY FILTERING LOGIC
+    const filterButtons = document.querySelectorAll('.gallery-filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-brand-cyan', 'text-brand-bg', 'font-bold');
+          b.classList.add('glass-panel', 'text-brand-muted');
+        });
+        btn.classList.add('bg-brand-cyan', 'text-brand-bg', 'font-bold');
+        btn.classList.remove('glass-panel', 'text-brand-muted');
+
+        const filter = btn.getAttribute('data-filter');
+        projectItems.forEach(item => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 6. MOBILE MENU TOGGLE
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (mobileBtn && mobileNav) {
+      mobileBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('hidden');
+      });
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.add('hidden');
+        });
+      });
+    }
+
+    // 7. CONTACT FORM SUBMISSION
+    function handleFormSubmit() {
+      const btn = document.getElementById('submit-btn');
+      const feedback = document.getElementById('form-feedback');
+      btn.innerHTML = '<span>SENDING...</span>';
+      
+      setTimeout(() => {
+        btn.innerHTML = '<span>MESSAGE SENT</span>';
+        feedback.classList.remove('hidden');
+        document.getElementById('contact-form').reset();
+        setTimeout(() => {
+          btn.innerHTML = '<span>SEND MESSAGE</span><i data-lucide="send" class="w-4 h-4 ml-2"></i>';
+          lucide.createIcons();
+        }, 4000);
+      }, 700);
+    }
+  </script>
+
+
+
+
+</body></html>
